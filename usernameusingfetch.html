@@ -6,26 +6,57 @@
     <title>Document</title>
 </head>
 <body>
-    <h1  id="name"></h1>
+   
+    <p id="show"></p>
     <script>
        
         
         fetch("https://jsonplaceholder.typicode.com/users")
         .then((response) => response.json())
-        .then((data ) => {
-            document.getElementById("name") = data;
-        
-          
+        .then((data) => {
+            data.forEach((user)=> {
+                document.getElementById("show").innerHTML +=`
+                <p>Name: ${user.name}</p>
+                <p>Email: ${user.email}</p>
 
-
-
-
-
-        });
-
+         `
+            });
+});
 
     </script>
-    
+      <!-- forEach() isliye lagaya hai kyunki: -->
+       <!-- ye API ek array return karti hai, jisme bahut saare users hain: -->
+        <!-- [
+  { id: 1, name: "Leanne Graham" },
+  { id: 2, name: "Ervin Howell" },
+  { id: 3, name: "Clementine Bauch" }
+] -->
+<!-- 
+Lekin har user ka name aur email alag-alag dikhane ke liye hume array ke har element par jana padta hai. Isliye:
+
+data.forEach((user) => {
+  console.log(user.name);
+}); -->
+
+<!-- 
+Agar tum sirf:
+
+console.log(data);
+
+karo, to poori array milti hai.
+     -->
+
+     <!-- Lekin har user ka name aur email alag-alag dikhane ke liye hume array ke har element par jana padta hai. Isliye:
+
+data.forEach((user) => {
+  console.log(user.name);
+});
+
+Yahan:
+
+data = poori array
+user = ek-ek object -->
+
 </body>
 
 
